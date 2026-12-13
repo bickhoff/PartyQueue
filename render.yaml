@@ -1,0 +1,14 @@
+# Deploys the public demo on Render (New → Blueprint).
+# It needs no database and no API keys.
+services:
+  - type: web
+    name: partyqueue-demo
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      - key: NODE_VERSION
+        value: "22"

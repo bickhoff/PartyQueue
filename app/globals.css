@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@theme {
+  --breakpoint-xs: 25rem;
+
+  --font-headline: 'Noto Serif Variable', serif;
+  --font-body: 'Manrope Variable', sans-serif;
+
+  --color-background: #110d0d;
+  --color-on-background: #f0e2e2;
+  --color-on-surface: #f0e2e2;
+  --color-on-surface-variant: #b4a8a8;
+  --color-surface-container-lowest: #000000;
+  --color-surface-container: #1e1818;
+  --color-surface-container-high: #241e1e;
+  --color-surface-container-highest: #2b2424;
+  --color-surface-bright: #322a2a;
+  --color-outline-variant: #4e4646;
+
+  --color-primary: #ff7c9c;
+  --color-primary-dim: #ff6c93;
+  --color-primary-container: #fb648d;
+  --color-on-primary-container: #3d0016;
+  --color-secondary: #fbbc00;
+  --color-secondary-container: #332300;
+  --color-on-secondary: #533c00;
+  --color-on-secondary-container: #d09b00;
+  --color-tertiary: #cabeff;
+  --color-tertiary-container: #bcaeff;
+  --color-on-tertiary-container: #3700ab;
+  --color-error: #fe7453;
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulseBorder {
+    0%, 100% { border-color: rgb(255 124 156 / 0.2); }
+    50% { border-color: rgb(255 124 156 / 0.6); box-shadow: 0 0 12px rgb(255 124 156 / 0.2); }
+  }
+  @keyframes gradientShift {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+  }
+}
+
+@layer base {
+  body {
+    background-image:
+      radial-gradient(circle at top right, rgb(175 42 85 / 0.15), transparent),
+      radial-gradient(circle at bottom left, rgb(118 91 238 / 0.1), transparent);
+    min-height: 100dvh;
+  }
+  button:not(:disabled) { cursor: pointer; }
+}
+
+@utility glass-card {
+  background: rgb(36 30 30 / 0.4);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+
+@utility text-gradient-gold {
+  background: linear-gradient(135deg, #fbbc00 0%, #eaaf00 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* The printed notice should look like a poster, not like a screenshot. */
+@media print {
+  @page { margin: 1.5cm; }
+  html, body {
+    background: white !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
