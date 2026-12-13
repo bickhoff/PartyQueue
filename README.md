@@ -159,3 +159,5 @@ führt Lint, Typprüfung, Tests und Produktions-Build aus, dasselbe wie die CI.
 ## Lizenz
 
 [MIT](LICENSE)
+
+Ausgenommen sind die Fotos und Cover der Demo in `public/demo/`. Sie stammen von Unsplash und stehen unter der [Unsplash-Lizenz](https://unsplash.com/license), die Quellen stehen in [`docs/image-sources.md`](docs/image-sources.md).

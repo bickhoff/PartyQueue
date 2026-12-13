@@ -5,23 +5,6 @@ export interface DemoTrack extends Track {
   musicalKey: string;
 }
 
-/** A small square cover, generated so that the demo needs no external images. */
-export function coverArt(seed: number): string {
-  const hue = (seed * 67) % 360;
-  const shapes = [
-    '<circle cx="50" cy="50" r="28" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="7"/><circle cx="50" cy="50" r="7" fill="#fff"/>',
-    '<path d="M0 68 Q25 42 50 62 T100 50 V100 H0Z" fill="#fff" fill-opacity=".35"/><circle cx="72" cy="28" r="12" fill="#fff" fill-opacity=".85"/>',
-    '<g fill="#fff" fill-opacity=".8"><rect x="22" y="48" width="9" height="30" rx="4"/><rect x="38" y="28" width="9" height="50" rx="4"/><rect x="54" y="40" width="9" height="38" rx="4"/><rect x="70" y="20" width="9" height="58" rx="4"/></g>',
-    '<path d="M50 18 L80 76 H20Z" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="6" stroke-linejoin="round"/>',
-  ];
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">` +
-    `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl(${hue},68%,56%)"/>` +
-    `<stop offset="1" stop-color="hsl(${(hue + 75) % 360},62%,26%)"/></linearGradient>` +
-    `<rect width="100" height="100" fill="url(#g)"/>${shapes[seed % shapes.length]}</svg>`;
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-}
-
 /* Invented songs and artists: title, artist, BPM, Camelot key, length in seconds. */
 const SONGS: [string, string, number, string, number][] = [
   ['Konfetti im Haar', 'Die Lichtpiraten', 118, '8A', 128],
@@ -59,7 +42,7 @@ export const DEMO_CATALOG: DemoTrack[] = SONGS.map(([title, artist, bpm, musical
   bpm,
   musicalKey,
   durationMs: seconds * 1000,
-  albumCover: coverArt(index),
+  albumCover: `/demo/cover-${String(index + 1).padStart(2, '0')}.jpg`,
 }));
 
 export function demoTrack(id: string): DemoTrack | undefined {
